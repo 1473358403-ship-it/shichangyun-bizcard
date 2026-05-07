@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>史长云 · 个人电子名片</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          animation: {
+            'fade-in-up': 'fadeInUp 0.6s ease-out both',
+            'fade-in': 'fadeIn 0.8s ease-out both',
+          },
+          keyframes: {
+            fadeInUp: {
+              '0%': { opacity: '0', transform: 'translateY(24px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            fadeIn: {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' },
+            },
+          },
+        },
+      },
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    html { transition: background-color 0.4s ease, color 0.4s ease; }
+    .glass {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    .dark .glass {
+      background: rgba(17, 24, 39, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .delay-1 { animation-delay: 0.05s; }
+    .delay-2 { animation-delay: 0.15s; }
+    .delay-3 { animation-delay: 0.25s; }
+    .delay-4 { animation-delay: 0.35s; }
+    .delay-5 { animation-delay: 0.45s; }
+    .delay-6 { animation-delay: 0.55s; }
+    .delay-7 { animation-delay: 0.65s; }
+    .delay-8 { animation-delay: 0.75s; }
+    .skill-tag { transition: all 0.25s ease; }
+    .skill-tag:hover { transform: translateY(-2px) scale(1.04); }
+    .theme-icon { transition: transform 0.4s ease, opacity 0.3s ease; }
+    .theme-icon-enter { opacity: 0; transform: rotate(90deg) scale(0.6); }
+    .status-dot { animation: pulse-dot 2s ease-in-out infinite; }
+    @keyframes pulse-dot {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.5); }
+      50% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
+    }
+    .orb {
+      position: fixed; border-radius: 50%; filter: blur(80px);
+      pointer-events: none; z-index: 0; opacity: 0.35;
+      transition: opacity 0.6s ease;
+    }
+    .dark .orb { opacity: 0.18; }
+    .content-above { position: relative; z-index: 1; }
+    .contact-card {
+      transition: all 0.25s ease;
+    }
+    .contact-card:hover {
+      transform: translateY(-2px);
+    }
+    .paper-item {
+      transition: all 0.2s ease;
+    }
+    .paper-item:hover {
+      background: rgba(99, 102, 241, 0.04);
+    }
+    .dark .paper-item:hover {
+      background: rgba(99, 102, 241, 0.08);
+    }
+  </style>
+</head>
+<body class="antialiased bg-gray-50 text-gray-900 dark:bg-gray-950 dark:text-gray-100 min-h-screen flex items-start justify-center p-4 sm:p-6 transition-colors duration-300"
+      style="background-image: url('https://images.pexels.com/photos/464379/pexels-photo-464379.jpeg?auto=compress&cs=tinysrgb&w=1920&q=80');
+             background-size: cover; background-position: center; background-attachment: fixed;">
+  <!-- Background overlay for readability -->
+  <div class="fixed inset-0 bg-white/60 dark:bg-gray-950/70 backdrop-blur-sm z-0 pointer-events-none"></div>
+
+  <!-- Floating orbs -->
+  <div class="orb w-72 h-72 bg-indigo-400 dark:bg-indigo-600 -top-20 -left-20"></div>
+  <div class="orb w-96 h-96 bg-purple-400 dark:bg-purple-600 -bottom-32 -right-20"></div>
+  <div class="orb w-64 h-64 bg-pink-400 dark:bg-pink-600 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></div>
+
+  <!-- Dark-mode toggle -->
+  <button
+    id="theme-toggle"
+    class="fixed top-4 right-4 z-50 glass p-2.5 rounded-2xl shadow-lg cursor-pointer
+           hover:shadow-xl hover:scale-105 active:scale-95 transition-all duration-300"
+    aria-label="切换深色模式"
+  >
+    <svg id="icon-sun" class="theme-icon hidden dark:block w-5 h-5 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m8.66-13.66l-.71.71M4.05 19.95l-.71.71M21 12h-1M4 12H3m16.66 7.34l-.71-.71M4.05 4.05l-.71-.71M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+    </svg>
+    <svg id="icon-moon" class="theme-icon block dark:hidden w-5 h-5 text-slate-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+    </svg>
+  </button>
+
+  <!-- ===== Main Card ===== -->
+  <main class="content-above w-full max-w-3xl glass rounded-3xl shadow-2xl shadow-indigo-500/10 dark:shadow-indigo-900/20 p-6 sm:p-10 my-4 animate-fade-in-up">
+
+    <!-- ========== Identity Section ========== -->
+    <section class="flex flex-col sm:flex-row items-center sm:items-start gap-6 animate-fade-in delay-1">
+      <!-- Avatar -->
+      <div class="shrink-0 rounded-2xl p-0.5 bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 shadow-lg">
+        <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAMCAgMCAgMDAgMDAwMDBAcFBAQEBAkGBwUHCgkLCwoJCgoMDREODAwQDAoKDhQPEBESExMTCw4UFhQSFhESExL/2wBDAQMDAwQEBAgFBQgSDAoMEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhL/wAARCAEdAPADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDRMzKwACfcUfcH90e1TRzP6R/9+1/wqu33x/uL/IVLGelaIstxzN6R/wDftf8ACuE+OEhPgu2OE+XWLM8Rj++fau4jrh/jf/yIqn+7qlof/IlD2Bbn1dY3DsvSP7o/5ZL6fSmyXD/vsCLhl/5ZL6/SmabzGp9Y1/lSN/y3/wB5f518ny+8fTdDzdZCskhURjDtn92vqfaq81wd3SMf9s1/wqw3+smVR/G38zVS4jCtnGT/ACr5prU7kRi4OMYj/wC/a/4VHDI6k/LGMn/nmv8AhUnA/rTfuZ796qxmWllZRnEeP+ua/wCFPS4fjiPP/XNf8KrqzMpzmnLxINp4oRJdaYqo3LFk/wDTJf8ACvHf2oCZvhzc7vLwYZORGOOV9B7V62AXkw3Q15d+0hAJPh7cqeggmGfT5Qf6V3YD/eoPzMq38Nnn/wCz7MYfiVcfc+bTlP3B/dT2r6d+2MeMR9f+ea/4V8t/A9vJ+JDYPXTlHH/XOM19NQKW69Sa6s1/jL0MqHwGpDKxVSRHgf8ATNf8KnNwzS9Ivp5S/wCFVUX5QM8ipY8b+a85GlyyszeY24Rf9+1/wpxmdu0WB/0yX/Cq3mfOe2Kcr7h7VaQF2GZh0WL/AL9L/hVj7U6r8wiyf+mS/wCFVIVC465p0x4G3rigXUl+2OrZCx/9+l/wr5a/bUUzt4a8wIcTXP3UA/gir6ejOeX4zXzR+2DH5jeHGbkG6nGPT93H/hXoZVpiDOt8DM34LMY/jJMVCZMN1/AO6j2r6ihhlutJuVXysy8j90vb8K+X/g6u34yHsWhuR+aZr6o0OQNAU7qelerT+Jiq9DC8O3Ui30sZEWUjUMPKXjk+1dBLcPIx+WPj/pmv+Fc/po2+JL4L04/ma6CRgueK8XMl/tD+RdP4RsEzKDhY+v8AzyX/AAqW3mf7XEQsePMH/LNfX6VBF82cVNb5+0Qjt5i/zrgaNDyNh84/3F/9BFSx9cYqNh+8HU/Kv/oIqdOlfpR8sTRiuI+Nq/8AFv5D/d1C1P8A5EFdzGK4r42Db8Pbk9Ct5bH/AMiigEfUWk820R9YUP8A46KHH+v+q/zpNF5sbY+tvGf/AB0VIw/1/wDwH+dfKte8fSJ+6eczKFmkOP8Alo38zVC6k56Z/rWlOv72Vf8Apo3/AKEaoXEY3gY6V8xL4md19Csqls8YBNK0e1jyABU20K3AqGQbmPt6UzNignBA7/rTmU7QFPzHvSovSnfxdBQIfGCMBicmvMv2h90ngedV5xDN2/2P/rV6hg4DNivNfj1Ew8E3D5GBFN17fum/wrswH+8w9TOr8DPLfgmob4owKD8r6cP/AESh/pX1JGoj2+lfLvwbby/ifp4wBu08cL/17j/CvWf2gPF0/gn4Z3mpafI0d8Jo4rQq2CZHOMZ9MZP4V6ePourioU1u/wDM5oT5Kbk9kbHxA+Mnhv4aqT4ku0SQx+ZHCnzSSYP3QB0+p4rxrV/2wtMXw5A+hzNNq91dFnUxnbbx8nb05PQe9fJWuWOueONVkuJJtS1O9kYGT78v6+lamhfCLxfsEtlpGoMg5JaBsY7nJFe7RyTD00lPVnlTx9aT91WR9deB/wBrSw1q+itvFFv9jikIBvY1wqf7TLknHuOlfRGm31tqFqlxp88N1bvys0Lh1OeRyOK/MSO9vNOupIdYsms2hYoH2/eI9ARzXS+G/HWreE7xNS8L6jc2V3FgnyJCiSY7Oh+Vhjswp4nh2nVXNQfK+3T/AIAUsznDSorn6SrJyOvSpNuVB7gV5P8AAf412nxg8OyTSRJZ63ppWPUbMHjJ+7Kn+w2D9DxXrEfMf1r5GtRnRm6c1Zo9mnNTipR2ZHtZjx3r5y/bAhZLDw9J/wBP04z/ANskr6Q4j28nJr56/a6j8zQ9A/2NQlyfTMS/4V1ZZ/vCCr8DOd+Ey7fjJD23RzfrDmvqTR4JFuZGVSUEZO7tXzF8KYvL+M1htIYNG/P1t6+mIpjGbnaSNtu1etD4mTVMrQfn1icsfmaPcf8Avo1vSLub0GK5vw2u7UvlJybfj866xofk6dq8fM1+/wDkVT+EqQxtub0qxbY+0Qhv+ei/zqMMVO1RmlhJN1Fwf9Yv8687oaHk7f6wf7i/+girEfaoW+8vuq/+gip46/Sz5cnnrifjaP8Ai29+f7txbH/yKtdvHXF/G1T/AMKz1Q+kkB/8jLTsB9OeHju0uxLfxWcR/wDHBVhv+W/0H86qeFm3aLpp9bGE/wDkNatMeJ+/yj+dfKte8z6BP3UefXP/AB8Tj/pq/wD6EaoTKd+W6VqSR5ubjdj/AFz/AMzVC7+V8etfMz+Jno30KzYDZ6YqDHzE9qn58wd8+1Ry/eC5PNSZkkWNvJpQu4/KDk96hVihA6AcVajPJpoTJUXanzYzXnPx9TPw/utvJCTcf9sJK9HLZX6d64D43WzTeB7hV+YmObOP+uEtduC/3iHqZT+FnjXwl+T4qaPxt3WCf+iDWv8AtJ2t/wDEL4g+EPAmkZEJja+um7LuJUH6hVbH+9Wd8L43h+JGhyMP+XNB/wCQGr0fULPUpvitreqaNBpUV5a2FrYW11dh3KlgZHZQMKMK3OSeB65r6NR/26Muqi/8v1OCprRs9mzuvhH8DdG8F6dHAsUMsoxvkKgliB/OvX/+EXsY7VkWNIzJgYxjiuA8J+LNf8O2kU3iaLQtd059qrNo5AnDE4B252tyR3GK6bVviJffaPI8N+F/tUpwjNqd2LX5yAdqqA24AEc5A59q61SnJ3cky1Ugo2imked/Fb9nPRvHVhcg28SzspaORVAZZB0PHUEEg18F+Ovhzc+BPEEmjXUjEgnbg7gwPGM+3FfppF4q1u1miTxJ4dSFJ3CD7BcCXYzHHIPBFeKftIfBXS1ebxdptwpMxCz2sxGUb1XPYjtXsYNVItRk9GcGLhCpHmitUfM/7Jmtpofxo0+xheSNdRhltJkbOGOwuo98FBX3wr/L35r4S/Z78IyXn7SlvJ5Bjh0a3e8myCAnylE/MuK+7Uj3L3r5XiPl+tK29v1Z1ZamqWvcFfnkZFeFftURGbw7pZ4BGosPzhP+Fe7pD82M141+01brJ4Y07jJXUgf/ACC3+FeZl2mIR3VPhZxfwykWL4w6XGzDe6/dH/XtX0ep3TXK9jbvXzf4Jthb/GzSpNvRFP52gr6M09/Mv3B/jiYfpXtqNpmU5XM7wp82qJwc/Zmz/wB9L/jXV3DHnsBXJeF2269t9LV//QlrrLhxz9K8fM/43yLpbFePuc1Jbt/pcI6fvB/OoIm2q4PHSnWpH2uLGSd4z+deWzc8sb7w/wBxf/QRUy1C33x/uL/6CKmjr9MsfKliMkMK4/41Dd8MdZ/2fJP/AJFSuxjrj/jR/wAku172ijP/AJFSmI+kPB7b/D+kkdDp8B/8hrV9/wDlv/uf1rK8Btu8K6IfXTLY/wDkJa1W+9OP9ivl5L3mfQr4TgJpAt1cjJz5z/zNZ9xId2cZNXLji8ut3/PeT/0I1QnI9a+Xn8bPRtohNxxn15qF8lWY9akb7oA9Kg8z5WBx1pMgdGpO09+tW0yp+brUELAkc1MzD+Ec0yWLvJ4rkviou7wncquRuhnBP/bvKa6iPJ5bgVz/AMQ42udBMajhlmH/AJLzV1YP+PD1M5/CeJ/D2Mr420NlYnFnAfzhavpXSPDh8SQ38bRNNFLGIZo1IyyHkjnqM18++BNOeHxloT4wv9mWMhz/ALaECvqf4dTpa3F8eB8wP1yK+hq6YyPozlX8M5nw78KdP0GaKw03ThpqXV0Z7hU43/MGPAJ4LAH8MAcmtn4hfC218aR6laagb9kuZFcC3laNgAMYBU5HAHPsKi+I3joWHifToNN1mTT78owEENr9oZwRnJA5AA5/KtvwDqk/iKMXMmvjU7ixygBgWGRWJ53jgkcYAI4969CLlytmezXL5EfhHwG2nTRnS/tdvarGkckUkjBHCjAAU/xcZLcZ981d+NHw80/4ieAR4d1xC1hdXcbXRjYqyRJlnIYcg4BH416Da3BuI1WRArLyQKztcurO1t5H1K5FpB/G/cA9QOOSRkfjXqYadoc8mc7ipPltoeAeGfhDoHw+vxqXhyW/vrvVbW3huNSvbnzJLhItyopUKoQgKM4HOeea7dW24AGeKrX+vRa1qRa3VktoAVhVvvEEklm9zmpIfugk8V8RmNeNXESktTuUYpWirIsfd+7Xk37REO7wfA2D8upR/rFJXrGcqK88+Oli1x4BnlUErbaja7v+BLKKjAfxkKWx57otqLf4y6UFUgG0t2/OyU17jpvOppt/un+VecyeHzD8bNJQKVB0G1uM/TTlP9K9G0kouqRBGJBBHPrXu/aMpoztBO3xC3HP2dx+TiupmYdPWuX01TH4iHGDtlB/76Wujm7HsK8TNF++XoXS2IQ27co56VYtVAuIen+sXP51XhwrMRxkdasWy7poiT/y0X+deWbHlLffH+4v/oIqxHUDf6wZ/ur/AOgipo6/TT5W5Zj7VyXxm/5JZ4iPYWyn8pFrrY65X4wLu+FviYdf9CJ/JlppAe/fDp9/g3QD66Tbf+ilrZf79x/1zrnfhXJ5ngPw0zd9Htv/AEUtdBI37yf3jNfMyXvs9+L91Hn99g3t2qnkTv8A+hGs+SMHkMSK0r5f+JhdrkczOf1qg/zbl9K+VqfxJep6afuoik9BzVadflzk5PpViRguAahkbqME4qSBbfIwO9WPu8H0qG1z97HSn5LyE8U0SwjO7K56H86fdaQurSWdpIZCs0kgOzr/AKiUcUtvHtJLdq1dF1IWGv6XPtD+XcMdpGc/upB/WunC6VoPzRE3dHn8PgmXQ/7Bu7iCeKQ+GNAlXK4BDuV5465rsbPVG0u96kCYAfiPX8M11njj4lQfEix8L2Hh/T5pJLrwfol2yRQlnXdeLwAvZcH25NbXgz4PXTXz3Hi1Yo43tZIfsm4NIPNQqS2OF+UtxnOa+klhq1bGQcI6Ld9kcFSvTpUW5PXscT/wiTahqTavokun2t/MuGnlgD5HruBDD8D2rb0zwm+m3i6tfC0u9ZVdguocx8dxjJz0HXNcV4j0PVvAt/Np1zLPsgbasyfxL/C+DwVI/I5HamaZe6hesPOur2RegXdtX9BXoxg/gcjSFZyiux7ZD4ij+UXIWOQr8wDcV5z8StWlv9StlIdYFjMkeRw5JIyPXpUdnax2Z+1ag7eWoyIwxOcevrXpOl+B7vx58Jo9TuLMJqTXUl7pcLcMLYkIqEn+8i7/AKkVtjKMquFlSpvVa+tuhnOpGjJSl1djyDRrdowZJQcnoK243+UCm6lpd7ot2LbVLWezmA+5NGVOPb1H0qL7qrnv/OvhqkZRlaSszti1JXRcjkLe2KxviJp/9p/DPXl2MfJvdOORzjLyr/WtKFvm+U1B4o1Yaf8ADfxYZAG+fTXGfa4b/Gt8C37ZWBljxR4TktfjhoLGFhv8FA/d7ppZBP5qax7GTbfQHPO+u78YeNv7T+NnhPzURWuPAzMuD/z20+Vz09zXAQttuIT6H+gr6BXvqYSe3oiW63W/jKMqDsZHPHvtrcfLAnms3UA3/CSWbLjY0QL8cn0rVkU5PYEV42aL96vT9WXR2IYxyccAetWLdttxCOp8xf51XX5GI56U+1U/aIj/ANNF/nXks3PMT98f7i/+gipo6hb7y/7i/wDoIqWOv05HyZZjrmfi0u74Y+Jg3/QPc/qK6aOud+KS7vhr4nGP+YZN/KrsM9m+D7b/AIc+FW/vaNbf+ixXTuv7y4/65muR+CUnmfDHwifXRrf/ANAFda5/ez/9czXzE1+8Z7sPhRwuoArqd2PWVqz2TBYqTzWjq3/IUuMf3zVLA+YV8rV/iy9WekvhRTkYbsHt3qHcNzHn3p0428AYyetIuMkZwe9QA63nBUjHFSI37zd0qJFVM8Ak9a6XwT4NvvGurfZdOXy4YcNc3DDKwqen1Y84Fa0aM6s1CCu2ZVKkYRcnokYVvFLeXUVvaxSzTTNtjiRSzMfQAda9Y8H/AAQuLqe1vPF0jWscDiRbOBsu3BGHYfdGCcgc+4r0zwh8OtJ8Hxj+zoN9wwxJdS/NK/rz2HsK6dEDYYdMk/UV9nl3D8KTVSu7yXTp/wAH8vU+fxOaSl7tLRd+pieG/CmkeEtNtdN8N2Ftp9lp9uttBHEvKxIMKpY/MQPcnvXJ2PiZf+F0a74buJVR/wCwbDUrRWP3gZZo5h+GYvzr0bycbvpj86+YPiYk8f7afgaK3kkhS/0YW0zIcEo63IKn24H5CvvcmwUMVKtTeloSkv8At2z/AEsfO42vKmoS7yS+/Q9G8TWtp8Sr8JdRmHR7dXW3vIUzLMe5Df3cj7pHvXltz4LuPDesTWKTPMi/NCccOh6HHY+o9a+j9E8NxaHZx20Y/cI2f91vUexqp4w8OxXU1hKsUZKSMrOBg7CM/jggfnXg43DQqq9Ne9+Z62BxUqUrTfu/kePaf4ZEMVrda5ayXlnJMPMgV9nmRqfnJPZQPz6epr6ThUNaqLZVaB4wYmjwEKY+XbjjGMYxXkfxKL6R8Otd1GQLHbaVpsnkKwwC+NqA4+8S5WuV/Yz8E6pofwltr7U9W1SQ6leyy2sMl07xwwIdihFJwqlldsAdxXsYbJqdPLJYrms1JR/xNpt+lkvxOHFZlUrYyNJq6ab9F/wT3fVND07xFam11i0hurfbnbIuSreqnqD9K8v8TfAvahn8I3TOV/5dLthz/uv/AI/nXrtvEVjO5ssxyT/SlyNrbeOy/TNeFi8Dh8TpUjd9+v3nZRxNWj8DPk+80+50u8ltdSt5bW5iOHjkXBHv7j36VznxAeb/AIV/4lhtYzK1zHZptAGSPtIPfp9a+wPE3hLS/F1n5Orwq7IP3M6fLJD7q39Dwa+Svj7od/8AD/w74hs7ptwmgtmtbhBgTR/aV+YD1HQjtXzMsonhK8ZJ3i+vb1Pdw2NjX916MwI9Yki+M3g/7QQ0p8F2dseQQu7T5A3P1rUibe0J9x+NeY6XrDXXxW8ByFvMLaJYwn5sZH2d1yT68ivSbBiWjVs5DgVvq2dM0loaF5Ju8TWgH3Y49rfUitubBYAnmuVuJv8Aiqic8BtuPU8f4V0LN1ya8bNf4q9P8yqOw+NgshPYDrUtrJuuIiOP3i/zqp/ERjjGfrU1i4WaH2kX+deUbpHmjffHT7q/yFTR1C33x/uL/wCgipY6/TVufJlmPtWD8Sl3fDvxKP8AqFz/APoBrdjrG+IC7/APiNfXSrj/ANFmqKPT/gO3mfCnwec5zpEP8q7Rv9dN/wBc2rgv2e5N3wh8Gn/qExj8iRXeN/x8SD1jNfN1V+8ke1TfuI4zVowL+c9Mv/QVm/xHnitfV/mvpQcAcfjwKyGO5iF64r5Ssv30vVnpRfuop3OeSo5qD7rbsg5qS+kz0xxVTcdy4JwKiwm3YsM3ykscY5r6l+EnhuPwr4Ts4ZkCXuoILm6JHO8jIX/gK4GPrXz58NfDv/CTeMrC2lUtbwN9oufQonOD9TtH419S3EZWUhSQ0bB0b07EfTn+dfX8L4O/NiJei/X9PxPCzivtSXqzQbO4jvtNPwF2Y428fhUaS+ZIu4YbYQwqRvvEegr65nhjivzD/am+VfN/xWtWT9rr4a3Cjj7NED7/ALycf1r6QX5lU/7NeEfFzTd37QXw41HP+o8pcf8Abdh/7NXv8NS5cVUXenUX/krOHMo81KPlKP5nubYXhujcUDT0dTJMhZv9r09qbcfdUd9w/nV5pC0bDGMV4CdjusfBf7VH7XyXXirXvhjp+jJFpGk6hHb32qm5IllliOXCx42iMOR1OTszX2t4J0e38O+EdE0mwZXt7HT4Yo3Q5DgIPmB7gkk/jX5yfthfAO61j9pDUrzwzqkdhpevXFnNq0zR7vsE05SOSRhj5owWVz0OWPbmv0k8OaOPDuhaZpCyvOuk2UFmJH+84ijVNx9ztzXo4qpiqeFp4eorRfvrz5klf8DClGnKrKpHV7P5Guy/L0qBvvD0UVLI2Oc1DIwVTnqeK8xI6WRtJs2LnGSfyH+RXk37UnhF/HHwR8Qx6XCJ9U0a3+3W+1cs6RsHkQfVFJx6qK9SnkC3Dk4/dRj8yf8A61S6fEsiyCZFaNlxIjchlOQQfwpzpqUOVjpVJQmpR6H5ieF9RSHxt4Euroja2m2KeYBuCthwqn0ycc17WvyavHEv8UwP581458UNBh+E/wAbIfDgkbydOkhhtVzyYTOzRfX5XWvX/Mx4htxnup/T/wCtXzMoyU3Fn1MnFxUl1M17wN4ygiy26V3ZcdyCv9Ca7oRhW+bnNeXQ3Bbx9YY7Rsfzf/61eneZwcc/WvEzdfvo+hpQ+FjCRvIU/XFSQ586Idt4/nUC7fNPQcVPAwNzCp6Bx/OvHZ0nmrH51/3F/kKlQ8VXP3x/ur/6CKnjPTNfp6Wp8mWY+1ZfjZfM8E6+vrpdz/6KatOM1Q8W/N4S1weum3H/AKKamSzt/wBnOTd8HfBp6/8AEtA/J2r0Jv8Aj6f/AHTXmn7NMm/4L+Dz/wBOJH/kR69IY/6U30P8q+brfxJHu0/gRyGuTFdQlAHZf5CsiN+TuJBIrU15guoSHcNxVfw+UVkCQE/MeK+Urr9/P1Z6UfgRXumDKccGqecuoz/9erlwAu7JXFZ+f3oIYKBUCTPd/wBnnQtun6pqsindPcR2sTH+6vzN+pX8q9suIQWSTGR0b8a5D4U6OdJ+H+hQSDEtwhuXHTJkJYf+O4rstzJ9PQjNfpuV0fY4OnDyv9+p8fjKntMRKXn+Rn29032yFJwqyAunHfuCPwFaM3ynPtWJfSLb65aBuBNkr/vKOf0NbUrAxHFejJbHIh0HMI9q8b+MP7r4oeA5iOkqD6YnX/GvXo5NrJ6H+teN/H6RbfxZ4InYkeXdNz9JYzXtcPK+PjHupf8ApLOfG/wb+n5nsczf6VEv/TT+tXC3l55GD1rPmy2oR7QeGPSs7x9rn9g+DtZ1GRirWljJ5Z9Hxhf1Irx6VOVSpGnHd6fedMpKMW30Pn+HSYviNbfGfVryNpo5tBvoLbauSCyOyY9wIUxX0H4B1hfEXgXw1qpmW4OqaNaXJmQ5EjPCjEg/UmuB/Zv0b7H8Ppbu8Gf7Zu5JCGH341HljP12t+dSfs7yto/h3xD4IvGzc/D/AF+406EbQubGQ/aLNgPTypdn/bM17HEE4yx1SEfhhaK/7dVvzOXBK1GLe71+89ZZfmGTkVBIw84BjnHpUr5yOeKoSvtaVt2QowPbNeKkdbKdvMbq4vXfPlibYvuFAz+Gf5VsWcZ8ncSAS2SPSuY8M6kdWjk2weXbRu2XZstIc9gOAK6qzkDMQ3fmrmrMUNT4Q/bw+H73XxZ0DxFoNm019bfZZb5o25a2+ZN2O+1kB49aseeG1qyI6Ff8a9L/AG1IZdP1LwnqtuREJYLm0lkxy21lcKT6YZjXjkcxi1PS1XLHyx/M18zXUliJJ7f56n0tCzw8JL+raGbHI3/CdWRXpsUH6F2r1NZgUwvXFeRQzBfG1hzwyxDj3Y16q2VYFQSK+ezn+LH0O3D/AAsdGp84ljn0q5aj/SY+x3jH51QiYtcYwelXLb/j8iHQh1/nXjM6DzhvvL/uL/6CKnjqu33h/uL/AOgirEdfqJ8lcsL2qn4lXd4Z1gDnOnXH/otquJ2qtrwzoOqD1sZ//RbUybnQ/svybvgn4R9rRx/5FevTm/4+2Hsa8o/ZXk3fBPwp7Qyj/wAivXqrN/ph/GvnKy/eyPcpfw4nEeJQV1RyO8afyrHZvMxweK1PE0x/tV1xkeUn8qx1faw3d+tfKV1+/n6s9SH8NCTLweOlJY2J1G+trdB81xMkY/4EQP60kkw3YGM4rp/hbp/9rfETQ4MBxHN57LnqI1LfzAq8PS9pWjBdWkZVZ+zhKXZH1itqsNrDDa4VbVVWMegUYH6CrYYSKCwwT+lYkurS2+c21wMf7BIP5VBJfXrR+dp5WcMcfvn2bD6Edfyr9WUD4nmE8VxmOfSJl+Ux36An1BVgR+tbHmCSEbXDBsGvP9b8Sag9zBZaxDGpjuIZ4pIsqCA4yCD7E811NpdKrMrKTsP6VrODUVchSTbsarjaoH+zXj37RSCSTwrM2SY7twdv/AD/AEr2DcHCFeQ0Zx+dY2vatdaOlvdafpsepuGYSpJfR2wiXYw3bnBBPPQc11ZbipYXFRrKN2r6Xtumt3sTXp+0puLdr/M29u+eNuvWvLf2kdYOn/D+OyQ4l1W9SMLnkqgLt+oWvVLOLa0OSANo/MisjxImiXF5Fp3ifQbjVHyGtbhtPFxBbO2QCzg5jOcHOMcDmllmIjh8ZTqyjzKLvZeQYiDqU5RTtcg+H+lt4f8ABOjaewVHtrOMOOfvEZb9Sa428b/hDf2k9Mu8GOw+JGgvYTH+H7fYEyw/i0DzL/wAV6iItsbdevSvMv2jrOeH4cp4m0hDJqngLUbbxBbBR8zLbtmdB/vQNKv41zTqSq1JTlvJv8SkuWKS6HqVxN5cJbuOBWFrl9/Z+iXt1IS/lQu/HfA4xV/7fb6rZWt3p0iy2d3ClxC4PDxuoZCPqCK57x9MkXhu5WbiNlVW+hYD+tOEdUgk9Lkvhfw/e6d4bsreQqsrRh7g5Jy5GSOOwzirMM91pM+6Qs6Z+bHNamm3gZTuUqOpbbwRTJ45b9sQKIog3LP95/oKTk23cIpW0PFP24rFda/Z5utXteZNFvoJ9y9USQ+U/wD6GtfPBm26ppx9ISf/AEKvsb4peEf+Ey+Gfi7w1MrOms6TNHGqnDeaq748Z771Wvi6Rnj1rTo5lKOLf5lPYndXiY+mo1FJdT3Mvqc1JxfQzdNkM3jGwMgZMLCQPxNe0Sw7ITuLfnXjGhoJvFtg3Hy2sb/lJj+te0ybjhWyVNfJZz/Ej6HsYfZlS3hbh9xOeKt2ys1xFnu69vekUhY/ocUsDn7VF1++P514jOhHmzfeGf7i/wDoIqeOqrsFkG4gZRev+6KsRMPWv1Ox8iWo6i1j5tG1AetnMP8Axw0+M03Uvm0u9Hray/8AoBpgXv2U5N3wS8MeyzD/AMjPXrEh/wBM/OuQ/YN8DReOPgjpRkv2tPsbS7QkXmb90z+4x0r1r4ieCYfBep2MVvetvetdxO7BowhTBAHQnrn9K8OvQlzSn0/4J61KtC0Ydf+AeM+KGA1hhzzGnP4VkyLnjd0rZ8TQhtWbg58tKxGjKthQTXyGIX7+XqezD+GiqzAGuu+FfiWHwv4+0i+uwPJkka2kOOgkXbn8yK4GS/nkumit9K1m5/eGNGgtdwkYHHy85POR07VuW3hnxRb31i9x4R8URRQ3EckjNZLlVDAk43+navRw2X4yjVp1XTaWjV0cVbE4ecJQ511W59rNdLKo8tpkJ54AGPzqlcWV1cTCSzFqWAws12jvj6DgfkK4K1+MUXnQx2Hhnxe6hQJX/ALLViv4CTqKvan8etG0Hy/7W0PxpaiYkK0ukAbiOoz5nWv0aKfNaOrPkXtqX/EPgnXNc3PJe6cs6keTKQ4CjIyNvOOB69a1ZNPmtLkGUrmTPQcH6Vxsn7TfhKMf8eHinJ7nSh/8AHKd/w0J4d1a3mFnpfie5hhAaWQ6aoWPOcHJkGOh59q2nCtGPvxsl5WIXI37ruz0FX2xwNnsRWV4i01tZ066a2WeaGwuo2khgkCNKoVXYAnjcGIIHHQjqa5Gx+LtrqmnxTaXoPiy8gMmUmWyiAIwQesvWpde+PWm+ENNlaHQPFEUtwzG3We1iRJXGM7iJuMdaUaUr25bvsNSXV2O0XxVbBoZI452gkB3zMUQQ+u8E5/IGuDfxxd6x4ki1K3sdulQPtt5JCF3xgnLD6n+leVa/8cf7adrmfSNWnctjyz5SqFPZT5hA7n3rF/4T61ktBaB/FltZSXBklto0t+FPVEfzcr0H69Kh4fEVJpRoSivR/wCR6WHlhaabnUi2z6Uk+JFhHa3c99FeItvCZdlrC9w8wHUIijcT3wBUXg3xponxa8P3Vx4au4dX0W4D211uRo3UMuGR42UMp2nuOfevB5finomj6dBqFlEdM0m0jL7rhv3ruCVKkZJJyCOpyeleV/sv/Ew+Hf2ktVNrY3tvpOvS3NtcYUCGMyEyxKeequpHTjNa0qEpXjbVK/3dDDG06dNRnF6P+rn0r+zTrE954Su/CFxI8t58OdSn0G7eQEExROfsrHPJ3QFP++TXovjDwavjKzurKS/u4IhGN0dvtjZipDDDkHbkjGcHFeX+FtWtPCf7WnifaTBYfEXwvDqIJceWb2zfy5DxwGMbKeeeDXtFrrdpc6l5sNza+VCrIz+cuHY9uvaiaqRlzJHHHlatc5/wv4ft/Drf6Tca8Ar4P9oXzTeXnoAy4Ur2yR9a6FdJk+1XDW8EkPmHHmNKZNw9s8j6Us19Ainybqzkh/ijeZDtB6qeeR6Uy7vLVtNK2+qW0aIMx/6Uox/snmpfPJ+o0orQvLZvGka3D+ZLH0LdT7e9fCPxSsF0X4uS2iLtjSQBcehZq+lfiV8YtN+Fvw813xVrd4k0Wi2+6PZcBjNOzBIYl56s7KPpk9q+ZfjZfNJ8QtJvbhszXVtFJM3q+8k/zryc1jycqe+p6uWa8zW2hyWi7v8AhJbAocH7PIv4rMh/rXtTXjZAYdK8V0nK+IU2gEwzyr+DFD/7Ka9kePcp2nnrXxecfHD0Pfw3wsXzQ0ZI/vU+3ZhcRHA5cfzqBY9q4B/iqSJibqMKeA4/nXjNHSip4O8UW+j+F9Rs3gtHuJ542VpoVY7TGBgMeRyP1rjdW164kuJJIyEIPzGNAoGfoKz5LjbOImYxqYVYuDz06UkMmmeYTqpvhbtGxia1ClzJ/CDu42569/Sv6+4UwGHjltKs4Xcl2v1sfiObVan1ycb6J/oWtPmlumTzb17KOHc6u4YgkDIUBQTknjPTmrF3qU95NPM0qxGWTd5UbNtGfQkk4+pqvbrbNpMp33JuxInlR4GxowDuLNnOemBjp+VNuLVliDQSB8yRn0LKQSSAeSARjNfQ+xo8/wAKXyPPU523HW817aLssLqS1gToscrIuO/CkYq7eeKdWk0c2M0zfZoJDJDNGn787jkhpTlyo6AZ496zWIPLHaFxjGMfjWnpuqppcsjTWVnfrLbNbhLxDIse7o6YIKsOxonShZPkTt6FRnJPexHpesvqm2JW1GK5IbDRXBzKwX5VO45xnOcnPPHpVD7RPcskby3RIH3vOIGc9T0xx9adLtjjMUjKTKoz8uSMH1x39qZp+n3esX0dnpcElzcSZMcMYyz4GTgdzgGrjSpRvKySKU5PS5XuFumXzFuLgOv3XEjc/rwcelUWnutyia4uTkEfNMxz+tX7j95CgjxCqjIUtu578npSSQ7WVFBm3R7sqvIGOSAfT8664uNtUCkyh5kqY2zSJn0YinrNKy/NLK3OeXJx+tQupVh14NKuBz71s4odxxkcgjcx59af8whI3H8Ki9alJ+U84oaAVGYsQWbjnrUm4g4BODUS53E0/HP4VDQ0WYug+btnFEfO3knnNMhPy+5FSJj5OwyahlFhR8oPcHIp/wB7AbpnP0qPdhR3FSK3UY71DuUheRkEmpNoK+lM5OelS8eWen4VLNEtBI0BYHjH0pzRLkcDr6UiN8w5yacx+YDIzUlGfryrJpYtZlSS3mZvMiZQyt8uDkHg8E1heM9avfE0ulz3vltNpyeWZFG0yJkEZHTIxW9ruPsKNx/rCP0/+tXJXkm0V8VxLleFx0nGtHXo+q+f9I+jynEVKNO8WaGj3JXxVcQsAVkhWRXz0IcDj8DXskjMrFGrwnQX2a1bScYGUbPoSD/SvdbmTfNlcCv514owX1PGexbvbr9z/U+7wFX2tPmta4kkgjiPU0xLjy7iHb3dc/nUVwx8s5qGzm3XMe7k7wP1r5lnejzW4KyaltmYAeQh+boABzn8P881LNiZYo4nCxKSV3Hqfp74/T2FVNQdWuvIaMEyxx/vNxyAP4fTByCfoKq31xDazSizL+WjYijmcOT6kkAZGckfhX9m8IRc8mw9uz/9KZ+H5x/v1T5fkjo7SYae8RQB2jy37xdy+nI9Mn86nRpIz5sLOiyKV+VsbcjDD6EH8q5uHxHNC1ycBTPlW8s7F2nHyYHGzgHHsKtf2kbC58u4huohcRo7LJ8uAwyrjIyQQRz6HNe7PDzvqtTgNVZE+dZFXc3AyeQc54/lTx5kZyGYL9cYHb9RWQ95DNATNP5dwgwY8H1PTjHQZ69/rT11SSRdsSxAr97kkn/63Q/Wl7KQG/ug1SNYtSntrMwQzOlz5RMk8h+YI7DJJJGASMDPJ5zVFYUkkx9oighQAsSfn6gHA/iIznGexrOmupBCrsqOg7jj6/j/AI1XOqH5RJFsxnoTk/h0pQoS6FqRo4KjDHHBGQcj8+9VpiIoUdZpPMjmKiIx4G0DIfd9cjGO1TWKyalNBDpscs8s7eXHFGpLOx4ACgZJzj86W5tW3PBdI8ckRKMrDDIwPII9c5zVp2lZgikq+YjtuA8vnn3OP60xTx261JHZuZsSRGREYBtrhc5Bxgn6H8qZuDxht8r+WAvK8Adh7f8A666LotMb6/Wpd3B/Cq5YfNUm75TzTaGSq3zHPpTy3zA5quMZ6nlakXAYDPUVLQE6seMU9Xxt46GoYj8opyt/e6ZrNopMt+YVHA6GpVY5YehFUvMGOOMVItxhjnH0zUNDuXVbk9RnrU8Um5TuPbms7zvmPepFYjkBsfhUOJakW1xuxnFOJyo9RVZZC23PXp1p5bkemfWpsWpFXxE2NPX3l/oa427cnPtXWeImBsU4+bzP6Vx9wcA183mulVnu5e/3Zyut+M5/Dfi/wrYRqpt9bupIJiQMggLtwfq1fTUUhbknmvjf4oSbPG3w7f8Au60f5x19jwKGj+Xj3zX878fxtmV12/RH3WTP9y0FyxZTz0ptqq/aISWAJcfzptwx8nH5VDE6/aIuuQ4/nXw1z2UjzTVMPfIo3BzCOQeq4XjHr71mTMPL3tvLEBcZ5GDk5/CuW8B/FS3+JWvXEX2ZdHt7OKLfPNKZQAxxuIVc4GCcDJrpI7hpGliV8IWZg3QZxjJz04/nX9o8E3/sOhfpzf8Apcj8Nzl/8KFT5fkizfWU1hM0V5HJBKQrhJFwSjKGVvxBB/GoVYsTuJP1pGk85mMMW3eQscaMeW4GBnrz/OvoD/hmHTbWXTZdQ8XOlrFGV1+OPS5pHtJYYRLdJFIilGVQ8YU87ySFyRXtY7NcLgFH6xKzle1k3tvtc56GFqV7+zWx4M7+Yof+JBtPv6H+lWBbyPby3kJjEcTKrfvQGBbOMLnJHByR04z1rqfit4Bs/hr4pTSLfWU1WWWATzrHZTRC3jkw0WGcASbkYHK9CCDzWhrfwf1nwr4b8ST+IpkhufDFzZi706KUOPKu438m4DrkfeVVKkA4PUUlmeFlTp1Iz0nblumrptLZ67tK+2q6MHhqilKLW2/9fI4m11Ax8TL5meQcA4I6cHtnqO9K8kMk26R5ZApwu/jKAcAYzg+3QV6J8G/g9B8WNM8TXc2oXthJ4fjt5EhsNPF084lZlICF06bc9e5rrdU/ZkttL8H+Jdam1bxHA3h/THvY0vtAW1juNnJQN57EkgdunXnpXFic/wAtw+Jlh6lS000rWe7tbpbqjengMROmpxjp6roeP6LcvZ7JrWWSG4hkDxvGdrRsDwQfXjNXf7Ql1DVGudTlluri8nLSNJJhpXPVmY9CTzmuh+GXgTStZ0HUfEHxI1s+FvCGnOIV1Nl3PNeNwsUKEHzMZy4AOAO3JDr74Ta1pfijw5pHiCwmttJ1W8t7aLXLFvtVreRzSgLPFKPk+664XI6DIp1MfhPrE6bl70f8rtJ9WtLpaq6uSsPVcFK2j/r+rnH3d4rYQRxLIkg/eHOV6gjOcYyQc47DmopYXt2CyMhEqiT93IGBB6dO/seRX0Lf/s06PDqV9Db6x4lMOmXRgkvhp9iIoSG2gu7Xa7QSMDcqk+lc/qH7P+jwePpNCs9f1VbJfB//AAkf2htMWebABzEI43+cnBICknsN3U8VHifK56RqPRXfuy/y/A3eXYiO8fxR4ox+Y4xStjYeBx7V9Jj9j6OS3l8vxJNBJdXNudNuJ9PZYzbvCJZXlQZZCvzqCzKuVwTmvM/A/wAL9M8Ywag1rqfiK/aw1A2huNB8MyajbOhOI5fM8xSqtyeV4AzWtHiXLa1OVSFRtRtf3Zdduny9RzwGIi1GUdX5o84Vfm57ipNo3DrXtPjr9n2w8AjXV1DUfGd+dEs/Ne6s/CDmzLFAy5nMmCvIDED5eSehrLj/AGffEN58L9M8S2Gn3smq3uo+V9g8+AIbNow0cyEsCSzMBjPTJwMVdPiHLqlONRVbRk0k3datX626fp3FLA4iMnFx1Xz/ACPL48bR15pcA9u9ep+MPgPqng3wb4R1jUI7qyk1iVoNaF48ZTTpGlCQkKmWZGUliRuxx0zWr4t/Z1j8P2Hh6RfFWg202rxiEtfXWYZ7w+adsMiKQsWIvvPgZYc9qj/WDLvdaqXUnJK2usd9v6tZ7MPqNfX3drfieNMo9KevfdXc/EL4aDw78S4PCfhiZr6S7srSaCS6uIkDyTRlyPM+VAvBwSfxrtLn9l/XJPCXhm50fyJde1a6mh1C3m1S2+zwIpPltGyk7yQBkKWIyeBRUzzAU6dKdSokqmqvppZu77LT79BxwdaUpKMb8u54tuHPf5eamVvkH+7XceAvgzq/jDxVrWi3azae+hCSHULiONLlLW4Aby0cBxlWZGGVJIOOK7eP9m25vNP1GexsfEwmj0e1exsZooEmk1GTPmwklgphTaCX+XG7jdjnPFZ9l2HqezqVFfR/ft/n6a7WKp4KvOPNGP8ASPEEbp71Juxiq8iyW07Q3CNHNDI0ciNwUZTgqR6ggj8KQy/LhuvpXr2Oa5U8Qtm3h/66H+VcldN1rp/ED5tYz/00P8q5C6bHevmc40rfI97LP4XzPLPiwx/4SrwCVBYjWug/4BX2Lb3aL0bC9hXx/wDEHEnjPwDuxxq8nHr8i19aqoeMAYwQCMV/O/iB/wAjFen6I+8yX+CyzNcBkJXA/rVeGYtNHyDhh/OmPgKR6im2+Fuotv8AfH86+DZ7SPh/9my8F5rWt/K0gW1gJVTjI3mvet7x70ycZ5Ga8Y/Ztg0dte8QLNLLpca6UHjeCDzTNKG/dxkZGASeW7ele5yaSsdmrLeLcX7sd1nDGzmLBOd7/dyQAwC7sjOSMV/bHB1qeTUYS3XN0f8AMz8IzWXPjJyW2n5IiXMnyqN7N8qrjOSegxX3t4C1DSfD3gVIruW+0fU9P8Bv9p0O+WQah5cCDzbloxdARpkgKGETHIw4FfB62TjTTfoQI0mWFh5ihg5XcpAzuI4bkDAwOeRU+kTeXfLNePeJBeK8V1Ja3RhluFI5DuMlxllJDZ3Dj0xtxDkn9rUowVTlUW3or38tx5fjvqsm+W9z6a+LOi2XjX4weAf+Ei1Ew6UfDEOoa1veFRpdnblmLtIJZRhx23tnIwWLZrF8A/FLSPH/AMZvGNx46SaDwr8U92j7pHCC0QACzZs/dYBV56Kz8186PBDFIyLAFUY3qwxuK8HI4xyOnbp2q/bwtrGpLb2kUEJu2KxxtMEjQHJA3ueAPVj+NY0+HKcML7KpUbtDlTtbl97mutd7qP8A4Cr7s0lmEpVOeMd3dre+lrbn959T/s86BpXgjVvGmha/c6T4m0zVPE2neG4JEQS2+oSq0ksg2sMEogyw5AIPJ616N428K+GdQ+HOsW0GkeHbibQPB+qLDDFZ2u7T2R96ACOd2i5AbABGRksp+U/CdvJbQWSrGt0t7HMGhljn2RxptIbCgZ35x8wI4yKjhRbdma1zbtKrLI0LGMupPzBiMbgepB6968zGcI1sTjPrTxLUrxfw7tJK+ktLpf0jqo5tGFL2Xs9NevfXsfXP7NKeJdcfwwnjC18WahocyubWKbw9ZS6LHAISI2WYjzIySMnYPmbGScmsn4gSeMG1vwVcas/j+08PReJ7a3nh1/T7WxtZLiKZfs5hhtySoKMQCwCsVBzkYHy+rNtAEs6gdAszKB9ADinx7lcOs8+YiGVmnbII6FcnqD3HNdL4Xf16WJ54pPpybb7O++u9uiIWY/uVTs9Ot/Ty8j7/AI7WTw54g8cwaxpl1q1rruqefDHF4Xs8RgO7ZeQy5uD8wKtIPlx0xXOaf4ZurX456FFbmdX0r4X2/wDpDOLNkZJ9qsyq+1QdpBUEqOnTFfEt9ZpcXEsupI1zczNukmmk813J7sxJJP1NSsTMpSaSeWMRiIJJKzARjogBPC/7PSvMp8FVIqT+sK8o2fueSV9Jdvv3Z0SzeLt+72d9/O/Y+/8AQjBqXiTVdX0G1TVn1jxeNL1O60nWYtUV9PETMqXLTgiKEbyTbw8rvXk5Nef/ALOUputV+IsmmWdppNpZeNbJvstptghtbaOaVCoHAChE5Hc54r5GjuprWOKK0ubu2htpRPDHBcPGkUoGBIqqQA4HG4c+9K08slnPbPcXTW1ywe5h89tlwwOQZFzhznnLZ55ojwW40KtJVvjUVez0UWnr72uistrA83vOMuXa/XuvQ+4vilayf8Kd8WfYQEtrfwrqCSRxkR+W5u965jEshG5ckHccjn5c7R5zpPiTwbL+zXpuna3YWi+FLbWGsNUudRtyZ5bg2puZJbZUyRP5pMcfIBAyxA4r5et/9BWVNPeS1W5j8u4W3kaMTJnOxwMbl9jkVNJdTNClu09x9mWTzRb+c3l78Y37M43Y4zjOK2w3B/sqHsZVm7TU7pcr2t3evZ/gKpmvNPmUOlu59G/HLVr7WdJ+DWra1bp4EuGuL4WoDZ/se1WWEQCArnJWEI2QDk9K7f4pfHnw7b6Z4PvrpPFf9k6zpc9zbxwwwXMd/CjNC0d3bTMEbeGVweqn8qOOldm8vzHmk8lfLiV5GYRJ12qCcKM9hxU0txLMIluJ55kgUpCkkrOsSE5KoCcKM84GK2/1Rw8oUYVJXVNz200k5O2t3pdbt7eZP9p1E5uK+K34WPdf2itLtPFfxI8O6P4N0XVbvXtR0Kx3mR0KXMTRnyVWJR8jKFYu2doH0zXXeEdOtdY+JXwy8HeC7jSNQ0z4Ts8+sXSXUSCS9lDNMYFJBkSMggsoOC+D0r5jkvrqaXzpby9knEYjErXLl1TBAUMTkLgkYHGCarx28QjCRoqoF2qF4wO447YraXD83g6eH9r8EWlpfWScW3r0i2orS1/JIlY5e1lU5d2vuWttu61PXNL8ZaZF418XNqOu61bWup+Jbi4t7Cw0WDVLTUW86QI00cjANgkFRyMkHqK9c+K2teGvA2i+EtL1a51vwxealZSX9xPonhK1t759yeU4JVgLZtrlSFBOON1fJq7VAjVVCBcbccY9KsS3M11Ist5cXN1IsYjV7idpSqL91FLE4UdgOKnFcN062Ip1OdqMd1aOullrb5u9/KwUsfKFOUbav173/rYNsMWUs94t0crCZF2sUz8pYAnBxgkZOPU0O3vkZqNW+7zjmlb7pzxzX0ljguUPEDf6KnPPmf0NcjdN1rq9e5sc8cSD8eDXHXbda+Uzx2rfI+gyr+D8/wDI8x+Jc4h8X+A2/u6tIf8Ax1RX1/bO3lpu252jO2vi34xzGHxD4JZeCNTY8fWP/Gvs+HDRggYIUfyr+eePtcwv/WyPvMmf7pjrlvMjbaD059qrRHdcR8kDcOakuZNsfy9CKrW8485c53bx/Ovg2e2j4o/Z5Y/8JJq6nndp6/o4r3+zuzZNMMOCdpGx9vzKcjJHOOucYPvXz7+z1JH/AMJPqiuGLnTR5ZDYAxIucjvxXvHG5vp2r+2uEfeymCfeX5s/Bcy/3qXy/IsK5G7kDPaprf5mJKghF3PhguVBGcfnVYZ2njjvTlx+lfTM4TRWP+0NSEWmwPm6l229v5m98scKu7jceQM8Zrf8G+F08ReKNN0K8mntry/1aDT5IUg3NGjvskfdnAKnjGOeT2rlM9NvpXcfDzxZpPhXxHperyXPiDRbvTIi63ulQw3sktxuGMxTFUEZUkEZOeK48a6saEvZb2duuvTu7eibNqPK5xUtjqfEnwV03RvHGp6Fb/ETwDDDYX8lti/1nF3GqHnzYVThxzlR0xW58Gf2dYvippeqXra2yxadcXNsslgI5opWRAYpQ5OfLZtw5UEjBU9cepfAv4iTeP8A4j2l/peueIdStbK4ubzXm1nQtIsIYbcwOVKmImfIk2/MCRg4Yjvj/sq6za33hPxPJrlxdaLatqEss2ttctp9o8M7gSOZxHs89F+WNWc8O2AnWvz3GZ1m1LB1o81qlNU7tK795yT0cYu+l+ujTPoaODwsq0Hb3Zc34W82cR4s/Zo1PQvBq65oMz6j9ne/mvxcXNrCtvYwSFYpxiQ7mkAyApI4IzngyeD/ANms+LNC8G3EeuNZ6p4lha/uLCSwlk8qw84RrMjojAEhkOJNq/MOcV6v8UtJ1rxH8MPHVneaZo8Xi/y3t7e2GpQ+dP4Zhu1mW5wMBjndluNxLH69H8NdQ1Txx4U8M+Ib+xjeO88Balav9ktMQIy3sQihVAkn/LOMgLtckKeDXFPiXNI5f7V1VdTaurX+FyS6pp62enw+pvHL8N9Y5eV2sn172f8AXmfMfxi+DbfCu/jtk1iPUZb+9li0+zNlPFcSwq20SEtGI2O8bSFJ5KkZBzXZXH7Kuox61qVna6oWttN0lJri/dYBFBqO0M1nIPNDKCCAshUAkgY6mur/AGjY9Z8Kw/C7xdpelKYPD8VzEz3dmfJtbh5VMO+IxxEHgsuY1GVHB77fxAh1Hw14t+JIsdIsdV1j4j63o9joum6jZx3CX8VvBFLdTGKTCuiK20E8b8AciuqOfZlUwmHcKq5pKV27auNSMX2tyxfPfte+mpm8Fh1VmpRdlbv1i387vQ+fdL+FF6/xAsvCPie8i0zUdUgR7RrMJqKyu/KpmNwoPDgktwV9CDXpuufsv6Zougw6pJ4n1R4LLT5LrWhDo6TvahDg4jWYFcdcEscAnPanx6HpFj+2dqK6WLXR4dF1q2ltdN03SJZTdnyUMgVYFIRssWZmwvPJr2i4XS/Fy/ETwdY+JNHudWn0qe0mtLNmuJofNGQ4jCjzNoPzBCSDwcGs834hzCFTDzpVHGMoQnK0dFzbvVPRJrq1f7isLgKDjNSjdptLXt9x8o+D/hfpniXwPeeKtU8X2mjWGlXS217C+kXNxNE758raIwQ+4DcdudoznGK6fxL8A9G8M+A77xTP42N1b2+lWd/bQxaHIrTfbGK2ynL/AChmRge68E13fwF+JHhjwh4Du9LXxFpelLpniK4jN1PIyP4hElrMsbCFl3IobyQFbjKYJywB1vHvj67tfhZ480qPT/Dzah4U8OeHrDVF/suNoUuZ2YTw7AcBYxIAi/wMTjmtcXnObf2i6VNyUOeO6ivdcorrC/Va3bXMk1dMVLCYb2HNKzdn33Sb7+X4dj560v4Z6l4i8P6Pe+D1uNc1LUXuRc6PbWrfaLVYWUGUdniO9Bu4wzbcHnG58Uvgjqvw08O+HtZuLXVDZ6lp8UuqSXUKxrp945P+jkDkdOp9vWvSH8SLN8C/hr4k+KGsz6s9nrF7FDo8yiW416N28gQrtZQgSMs28/dITuRXP/Gy4n8G3nwcudYsdUsRpOgF5NNupVlnhCTjCt5qsjSqpA3Oh5GcV6FHN8fVx0KStbmqJq2/LzaJ6XtZa8ul1e7ujCeFoxouXW0X6XtrbXz0v6GDpnwRa88K2TX2s2un+NvECtP4e8LXDLHPqFsuMuSxHlswLFA2N23jk8eearompeHr57TXtPvtMu4+Ggu4GiYEdeGAz9RxX2Zpvh3xHJoPh6+U+PvtutQyvJJfXulTNYRBWaM3F21qxJkyFVRu27+cAV8w/G3xFea544Frq1v4lsrzw9Yx6bPa69qkV9KjpklleMBfmDKxPOSc8DABkGd4rGYydKbjKOr0avGztZf3dl111vZpBjcJTo0lJXT/AD/4P3em5w+75s8dKerfKvpVfzPmHtUiPwPXrX2TR5Q9X6c87qkaT5Tu45qurfMP96nM3yk9s0mhlDxA3+g9xiQfjwa426brXW+IGP2Drn94D+hrjbp6+R4g0rr0X6n0OU/wn6/ojyL40Sbdf8GD+7fuf/Ho6+0reUtbKcEEoP5V8Q/HCbZr3hI5I2XLsf8AvqOvtezldraM/wAJjU9fYV/PHHWuO/rsj7vJv4bFnYKvPzcVTikP2uP03D+dS3Em0fLyPWqsLBruPbn7wr4Vo9yJ8Wfs/wAhj8ZXYU8nTm/R0r3/ADuYlup5NfPPwGfb44kH97TpP5rX0IrfMfXFf2twa75VH1l+Z+DZov8AaX8iZWI/KnJ1GDxUatnt2p8fb6V9Uzz0TK3TvmpI2HGKt3Gg3VncaVHeG2tzrFpHdWzyzBEEMjsis7HhRlGznoOa3T8NdWXUNHsYbrw/dXeuPGLGG11mCZpVkLbZMK2RH8jfN04rlni6EPimle/Xtv8AcaxpTeyOZKiTIbJ3AqecZB6g+oPpU0zNcW8VvcPLLbQsXjt3kJiRj1YITtBOBzjNdzefAnxlp2oRWF5YWiXkl2LYQi+jZwxz85UHPlja2XxjINU7r4R+K7G4sYNQ06G1m1FXeCOe+hiYKgcszBnBVQsbEseMY5ycVzLNMBOzVaL67o3+rVl9h/ccruaZ3e4eaWR0ETM8jMTGAAEJJzsAAG3pgYxUstxLcRxRz3N28VuCIY2uH2RAnJCLnC5PJx1rp2+Evi23kskuNHlhbUNUOmwBpEObgDJBwThQMnd0wrelMvvhf4o0uHT5dQ0uWCPVsfZWmIiDEoXAYvtCkqD1IzjHWmsdgnZKpHy1X9dw9jWX2X9xze0c7mkPP8UjH+Zqaa6nvLlbi+uru6uFxtmuLh5ZEwcjazEkYIyMdK7LUPgn4y02ayhvNLt1fUlZrX/iZW+HVY/ML534C7c/MeMgj60tW+Fvijw9LaR+INNTTDesY4mvL2CFVkEfmFHLOBGwTDYbHUeoqIZjgZ25asW3t7y+fXyK9hWineL+5nPw311ayzSWt3ewzXCus00dy6ySh/vhnB3Nnvk896ZYSNpskM2mvJZzW5LQzWzmJ4z3KsuCDyenrXTL8LvETa9b6Mtvp51K6Vmjt11W2dgFQOd22Q7fkIIzjIPGatyfBzxfb3lraf2UstxeNIkaQ3cUm0xxiRg5DfJhCD82OoHWk8wwK0dWOqvutVr+G5ao1v5X9xxtu5tZIZIGaKWBgY3Q4ZCDkEHqCCAc1O2oXLR3KG8vSt9J5t4v2l8XT7t26UZ+c7iTls8810f/AAqXxet5ZW11ok1pJfKWj+1zRwKmEMjLIXYCNggLFWwcc4prfCvxX/alrpv9judRvFkeK0W5heUpGpZ2KK5ZVAU/MQATwCc0PHYGT1qx77rZdflb8AVGt/K/uZzIxJgOS2zcFDMSFDY3bR0GSBnHXFWb3ULvUpEk1S8vL54YVgia6uGmMcS8LGu4nao9BxWpfeAte0fUbOx1Gx8m71CF57eH7RExdUGXHDEBhg5U4btitTXfg34z8N6hpdlregz2t1rtwbfTo2mib7RKoyUG1iAceuKHjMHzRvUjd3a1WqW9vu19AVKrr7r030OWu55tQVf7Qub27EagRrPdSSKgH3QoJwAOMY6U6S4kuJ5Z7iSWeedzJNNM5d5HPJZmPJJ9TW7D8NvFM11b2x0K+hlvCwg+0BYVYqpZvmchQAoLHJ6A0/8A4Vl4rivLazk0K9F3dLJ5FvlDJII1ZnIQMWwAjc4xxjOSKSxeDjoqkV81t/S/AFSq2+F/cc9u5HNSIx2jkGty6+HPiexutLt7vQ9Qhn1lxHYxvHgzOQGEf+y+Dna2D7VR1Hw7q+i2Nnd6tp13Z2t9uEEk0ZQSFc5GDyGGDwQDVxxVCdlGad9tVrv/AJP7mDhOOrTKG78waczcHmq+/wCX0yafI2VJzzmt7E3KWvknTX9nWuMum+bqK7DXG/4lsh9WWuKun+avjOI9MRH0/Vn0eT/wX6/ojxb46SY17wsP+mjn/wAfjr7bsLg/Y4Qcf6tc/kK+G/jpJnxB4aGeiuf/ACIlfa+mTFrG3JzzCn8hX88cbO+N/rsj7vJ/gZYulyvb6VXjwJ4cHB3jPr1qW6kDR/KfrmqMKt5yM2QAw/nXxEtj24nxX8DW2+PlGfvWM3/stfQ27DV84/BF9vxBt+fvWcw/8dFfRW/mv7S4Jd8r/wC3n+h+EZtpifkidW/lVmxktlu4P7TW4ezEg+0LbOqylM/MELAgNjoSCBVJW+vSnqw4NfWNXVjzUzudY8fWvi1IovFemTpDp8ipo40uZVewshgGzJkBDoAu9WPIcuTkOQLF14y0H7f4dv8AQLHxNaah4djtIYZLm5tpI3jhmaQsQqA7yHIGOOBXA7+VzxUiSdO3NcP9nUEko3SXS7trv9/U3+sT3e59G+JP2o9I1i40aTTtB1pI9I1xdQEVy0IEkawzIsRYMxJ3SRnLZxsz1xWTrn7Qun32qWWpabpOrW8tvczSTWiyKiy+ZDJHvWQuyKw8wkAwEnHLdq8MRh+tSM+AfXNeVT4Wy2nblg9E1u9nv+fqdcszxMt3+B6d/wALfW48SaTrFxZXUFxa6/c6hdfZtiE20iCNYAy4Mr+WCGdguQFGD1qh4V8dadp7+GrnxEdeN34etpbCRbNlljvrRxNtBDuNsimZlPDBkx0I54IP1607d1ru/sjC8nJGNla3y97T/wAmf/Dq5l9bqc12/wCtP8j6Z1L9p7w5e614Wv5dO8QTp4buZp2iW1iiaYvaNAMN5uB8xVjnNcL8Qvip4d+I2kaNpt9Z6xa2+mybhJHptuZoYzbhXjRzNhw0w3nhB7E815KH/lQjcj6VwYbhnA4acalK6lHbXbd/qzonmNapFxlaz/4H+R7D4X+Knhjwl8To/GOk23iaS4NobZre5tbdUX/RVgD5WUl/ubipx168Vs6r8dNB1y20mLUYdYmFlpVzZ3C3OjwzwzSSjh/KafBUYQbCRwBzwK8J8wBgM8VJESwGFY/QVVXh3B1JxqSvzJKKd+iuktvNhHH1oxcVs3c9q8P/ABz0rS/GUmuXVnfN9o1ue6bybNFZ7YJMsIm/efvZCJwp6ALEoJatm3/aX06TxZpmsXFrrMEFnDdqIJIY7nyXntVjBPzDzFSQy8ZBIOeNxx8/eXI2CI2/KhopFUfIwrOrwxltSXNKLvbl36Wa/JlRzKvFWT63PWbT4qeHLjxfpmt6vFrEUFlc6lHdWFvYRuLm0uFAXkyAKSQCU6DHDHArpPih+0Ro/jCHw5Pp9nd3Wp+G9UkuLZ2jeyKxNGVXLkuC4bGRtwQAPXPgPIzuBH4UM3Jqnw5gZVYVXe8E0tejvdd+r6gsfWUZRXXf+vke0eFPjB4f0rWvD+pX2lJYzWVzctdx2unxOEt2gMaxM6JGZFdiGK4IUDHO441dY/aA0bWfEWk6qLW9SKwaeZrW6tAznfaSKsZdCC4E0pHzNtIyxHavBFbinKx4qZ8NYCVTnad7Nb9Hf/MqOYVlGy73/r7j3fUvjP4a1LUPC1226Kbwx54gll066mCSm0SOKZYzN88QljT5XbzflB3YJFcz8TPiNpHirwvo2leGbrVXt9K1C4fyNQjlB8hi5t1jLSOAsayOh3Hc3ydQteYbulCt8vWrw/D+FoVITi5e5tdq3Xy/vMU8bVnFp21/4H+RKz8n3NPaTdG2Kr7sfnT2bg817VjkKeuPnTX+qn8c1xd23Xmuv1pj/Zs3P93+dcZM3L/7Ir4riVf7RH/D+rPpMlf7mXr+iPDfjtJjxJ4dP92Jj/5FFfamjTs2m2nIy1uh+vyiviL49SbfEuiL/wA87PP5yGvtjw6DJoenv1LWsf4fKK/nbjX/AHz5/oj73J/hZoFtyDOaijbNxEMj7w/nT2X5WGcmoLZCZkPP3h1+tfFtHtI+Hvgw/l/EGx/2oJh/45X0d/F+FfN/wbUv8RdLGcbo5e3/AEzNfS/2P5l+ft/dr+z+BISllcrfzv8AKJ+EZzJfWl6L9RiGnKenpT1s++//AMdqRbLp8/T/AGa+ydGfY8pVIkIblaerfzqX7H0+f/x2lFmf7/8AF/dpeyn2HzoYjDHHXOalZht/GlWz2j7/AH/u0/7GT/y0/wDHaXsZdiudCK3WnZO48Z7VpaN4eGpPIHnMaxLuO1MlvxzxWgmmx2uRb4X/AGtuSfxrNxleyQe0Rkx2UsgywCKe7cfpViOyjTG5mc/kK0fsJYcy/wDjtRrYnd/rP4f7tZ8lRj9oiJVjXG1FX3xThJtXGeKl/s/cOZD+VOj00Mo+f/x3/wCvU+xl2K50VtwbGM9aczDb0zU/9nc48z+L+7/9epP7PwP9Z1/2f/r0exl2KVRFVW27veo5I0bOVBJ9OKvrp3X95/47/wDXpG0/r+86D+7/APXpKlMftImaYePkb8DUSk5w2R7VqnTvlH7zr/s1E2mg4Bf/AMd6frVqnPsUpoo7vfilVvep100tJt83GD12/wD16tx6GNu5picdguKbpyQ/aIzN3WlLcVrf2LEMncSTjqP/AK9WF0WMLwU6f886hxl2H7RHJ602dNm55AH8xXFySYU453NXqviDR1XQb9g4zHEG/wBX1+YV5dPZ/Kvz9AT096+L4kT+sQdun6n0mSSvRl6/ofPnx7kVvFVivORZcf8Afxq+2/Csxk8O6WQeDYw/+gCvhz46x48ZWasc5sU/V3r7k8G6ef8AhFdJYSkZsYf4f9gV/OHGUv8Aam/N/ofoWTx91r0L7tjJU81VguH89MHDbwfpzV6WxKqCJOTx92qsenn7RGfM6sP4ff618bdHtcrP/9k="
+             alt="史长云"
+             class="w-48 h-60 sm:w-56 sm:h-64 rounded-2xl object-cover object-top" />
+      </div>
+
+      <!-- Text -->
+      <div class="text-center sm:text-left flex-1 min-w-0">
+        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500
+                   bg-clip-text text-transparent dark:from-indigo-400 dark:via-purple-400 dark:to-pink-400">
+          史 长 云
+        </h1>
+        <p class="mt-1.5 text-lg font-medium text-indigo-600 dark:text-indigo-400">
+          ✦ 讲师 · 硕士生导师 · 工学博士
+        </p>
+        <p class="mt-1 text-sm text-indigo-400 dark:text-indigo-500">
+          南华大学 · 智慧交通系副主任
+        </p>
+        <p class="mt-3 text-sm sm:text-base leading-relaxed text-gray-600 dark:text-gray-400 max-w-xl">
+          1995年5月生，湖南衡阳人，中共党员。硕博期间求学于长沙理工大学郑健龙院士团队，
+          2024年7月作为校聘教授引入南华大学。主要从事沥青混合料多尺度表征与性能评价、
+          道路路面耐久性提升、离散元数值仿真等研究。发表高水平 SCI、EI 论文 20 余篇，
+          授权国家发明专利 8 项、软件著作权 2 项。
+        </p>
+        <!-- Quick stats -->
+        <div class="mt-4 flex flex-wrap items-center justify-center sm:justify-start gap-4 text-xs">
+          <span class="px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 font-medium">
+            h-index 11
+          </span>
+          <span class="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 font-medium">
+            SCI 论文 7 篇
+          </span>
+          <span class="px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 font-medium">
+            发明专利 8 项
+          </span>
+          <span class="px-3 py-1 rounded-full bg-rose-100 dark:bg-rose-900/30 text-rose-700 dark:text-rose-300 font-medium">
+            国省级奖项 10+
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <hr class="my-7 border-gray-200/70 dark:border-gray-800/70 animate-fade-in delay-2" />
+
+    <!-- ========== Research Directions ========== -->
+    <section class="animate-fade-in delay-2">
+      <h2 class="text-sm font-semibold uppercase tracking-widest text-gray-400 dark:text-gray-500 mb-4">
+        🧪 研究方向
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="p-4 rounded-2xl bg-white/60 dark:bg-white/[0.03] border border-gray-200/60 dark:border-gray-800/40 text-center">
+          <span class="text-2xl">🛣️</span>
+          <p class="mt-2 text-sm font-semibold text-gray-800 dark:text-gray-200">道路路面耐久性提升</p>
+          <p class="mt-1 text-xs text-gray-400 dark:text-gray-500">多孔沥青混合料 · 损伤级联效应</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-white/60 dark:bg-white/[0.03] border border-gray-200/60 dark:border-gray-800/40 text-center">
+          <span class="text-2xl">🔬</span>
+          <p class="mt-2 text-sm font-semibold text-gray-800 dark:text-gray-200">离散元数值仿真</p>
+          <p class="mt-1 text-xs text-gray-400 dark:text-gray-500">集料骨架 · 细观结构演变</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-white/60 dark:bg-white/[0.03] border border-gray-200/60 dark:border-gray-800/40 text-center">
+          <span class="text-2xl">📐</span>
+          <p class="mt-2 text-sm font-semibold text-gray-800 dark:text-gray-200">多尺度表征与评价</p>
+          <p class="mt-1 text-xs text-gray-400 dark:text-gray-500">沥青混合料 · 界面黏附性能</p>
+        </div>
+      </div>
+    </section>
+
+    <hr class="my-7 border-gray-200/70 dark:border-gray-800/70 animate-fade-in delay-3" />
+
+    <!-- ========== Skills Cloud ========== -->
+    <section class="animate-fade-in delay-3">
+      <h2 class="text-sm font-semibold uppercase tracking-widest text-gray-400 dark:text-gray-500 mb-4">
+        ⚡ 专业能力
+      </h2>
+      <div class="flex flex-wrap gap-2.5">
+        <span class="skill-tag px-4 py-1.5 rounded-xl text-sm font-medium bg-white/70 dark:bg-white/5
+                     text-indigo-700 dark:text-indigo-300 shadow-sm
+                     border border-indigo-200/60 dark:border-indigo-800/40">沥青混合料</span>
+        <span class="skill-tag px-4 py-1.5 rounded-xl text-sm font-medium bg-white/70 dark:bg-white/5
+                     text-emerald-700 dark:text-emerald-300 shadow-sm
+                     border border-emerald-200/60 dark:border-emerald-800/40">离散元模拟 (DEM)</span>
+        <span class="skill-tag px-4 py-1.5 rounded-xl text-sm font-medium bg-white/70 dark:bg-white/5
+                     text-sky-700 dark:text-sky-300 shadow-sm
+                     border border-sky-200/60 dark:border-sky-800/40">路面工程</span>
+        <span class="skill-tag px-4 py-1.5 rounded-xl text-sm font-medium bg-white/70 dark:bg-white/5
+                     text-rose-700 dark:text-rose-300 shadow-sm
+                     border border-rose-200/60 dark:border-rose-800/40">细观结构表征</span>
+        <span class="skill-tag px-4 py-1.5 rounded-xl text-sm font-medium bg-white/70 dark:bg-white/5
+                     text-amber-700 dark:text-amber-300 shadow-sm
+                     border border-amber-200/60 dark:border-amber-800/40">数值仿真</span>
+        <span class="skill-tag px-4 py-1.5 rounded-xl text-sm font-medium bg-white/70 dark:bg-white/5
+                     text-cyan-700 dark:text-cyan-300 shadow-sm
+                     border border-cyan-200/60 dark:border-cyan-800/40">SCI 论文写作</span>
+        <span class="skill-tag px-4 py-1.5 rounded-xl text-sm font-medium bg-white/70 dark:bg-white/5
+                     text-violet-700 dark:text-violet-300 shadow-sm
+                     border border-violet-200/60 dark:border-violet-800/40">发明专利</span>
+        <span class="skill-tag px-4 py-1.5 rounded-xl text-sm font-medium bg-white/70 dark:bg-white/5
+                     text-teal-700 dark:text-teal-300 shadow-sm
+                     border border-teal-200/60 dark:border-teal-800/40">Python / 数据分析</span>
+        <span class="skill-tag px-4 py-1.5 rounded-xl text-sm font-medium bg-white/70 dark:bg-white/5
+                     text-orange-700 dark:text-orange-300 shadow-sm
+                     border border-orange-200/60 dark:border-orange-800/40">科研项目申报</span>
+        <span class="skill-tag px-4 py-1.5 rounded-xl text-sm font-medium bg-white/70 dark:bg-white/5
+                     text-fuchsia-700 dark:text-fuchsia-300 shadow-sm
+                     border border-fuchsia-200/60 dark:border-fuchsia-800/40">团队指导</span>
+      </div>
+    </section>
+
+    <hr class="my-7 border-gray-200/70 dark:border-gray-800/70 animate-fade-in delay-4" />
+
+    <!-- ========== Representative Papers ========== -->
+    <section class="animate-fade-in delay-4">
+      <h2 class="text-sm font-semibold uppercase tracking-widest text-gray-400 dark:text-gray-500 mb-4">
+        📄 代表性论文
+      </h2>
+      <div class="space-y-2.5">
+        <div class="paper-item p-3.5 rounded-xl bg-white/40 dark:bg-white/[0.02] border border-gray-100/80 dark:border-gray-800/30">
+          <p class="text-xs text-indigo-500 dark:text-indigo-400 font-semibold">[1] 2024 · 第一作者 · 中科院 1 区 TOP</p>
+          <p class="mt-1 text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
+            <span class="font-medium">Changyun Shi</span>, Guoping Qian, Huanan Yu, et al. Research on the evolution of aggregate skeleton characteristics of asphalt mixture under uniaxial compression loading. <span class="italic">Construction and Building Materials</span>, 413, 134769. <span class="text-emerald-600 dark:text-emerald-400">SCI, IF=7.4</span>
+          </p>
+        </div>
+        <div class="paper-item p-3.5 rounded-xl bg-white/40 dark:bg-white/[0.02] border border-gray-100/80 dark:border-gray-800/30">
+          <p class="text-xs text-indigo-500 dark:text-indigo-400 font-semibold">[2] 2023 · 第一作者 · 中科院 1 区 TOP</p>
+          <p class="mt-1 text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
+            <span class="font-medium">Changyun Shi</span>, Guoping Qian, Changhao Hu, et al. Experimental study of aggregate skeleton shear properties for asphalt mixture under different compaction stages. <span class="italic">Construction and Building Materials</span>, 404, 133123. <span class="text-emerald-600 dark:text-emerald-400">SCI, IF=7.4</span>
+          </p>
+        </div>
+        <div class="paper-item p-3.5 rounded-xl bg-white/40 dark:bg-white/[0.02] border border-gray-100/80 dark:border-gray-800/30">
+          <p class="text-xs text-indigo-500 dark:text-indigo-400 font-semibold">[3] 2022 · 第一作者 · 中科院 1 区 TOP</p>
+          <p class="mt-1 text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
+            <span class="font-medium">Changyun Shi</span>, Huanan Yu, Guoping Qian, et al. Research on the characteristics of asphalt mixture gradation curve based on Weibull distribution. <span class="italic">Construction and Building Materials</span>, 366, 130151. <span class="text-emerald-600 dark:text-emerald-400">SCI, IF=7.69</span>
+          </p>
+        </div>
+        <div class="paper-item p-3.5 rounded-xl bg-white/40 dark:bg-white/[0.02] border border-gray-100/80 dark:border-gray-800/30">
+          <p class="text-xs text-indigo-500 dark:text-indigo-400 font-semibold">[4] 2024 · 第一作者 · 中科院 1 区 TOP</p>
+          <p class="mt-1 text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
+            <span class="font-medium">Changyun Shi</span>, Jinguo Ge, Huanan Yu, et al. Interfacial adhesion properties and debonding mechanisms in rejuvenated asphalt mixtures. <span class="italic">Construction and Building Materials</span>, 425, 135973. <span class="text-emerald-600 dark:text-emerald-400">SCI, IF=7.4</span>
+          </p>
+        </div>
+        <div class="paper-item p-3.5 rounded-xl bg-white/40 dark:bg-white/[0.02] border border-gray-100/80 dark:border-gray-800/30">
+          <p class="text-xs text-amber-500 dark:text-amber-400 font-semibold">[7] 2024 · 合作作者 · ESI 高被引论文 · 中科院 1 区 TOP</p>
+          <p class="mt-1 text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
+            Tangxin Xie, Zhongming He, Huanan Yu, <span class="font-medium">Changyun Shi</span>, et al. Evaluation of styrene butadiene rubber asphalt modification mechanism and adhesion effect based on molecular simulation. <span class="italic">Fuel</span>, 364, 131023. <span class="text-emerald-600 dark:text-emerald-400">SCI, IF=6.8</span>
+          </p>
+        </div>
+      </div>
+      <div class="mt-3 text-center">
+        <button id="toggle-papers" class="text-xs text-indigo-500 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 font-medium cursor-pointer transition-colors">
+          + 展开更多论文与 EI 论文
+        </button>
+      </div>
+      <!-- Hidden papers -->
+      <div id="more-papers" class="hidden mt-2.5 space-y-2.5">
+        <div class="paper-item p-3.5 rounded-xl bg-white/40 dark:bg-white/[0.02] border border-gray-100/80 dark:border-gray-800/30">
+          <p class="text-xs text-gray-400 dark:text-gray-500 font-semibold">[5] 2021 · 第二作者 · 中科院 2 区 TOP</p>
+          <p class="mt-1 text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
+            Guoping Qian, <span class="font-medium">Changyun Shi</span>, Huanan Yu, et al. Evaluation of different modulus input on the mechanical responses of asphalt pavement based on field measurements. <span class="italic">Construction and Building Materials</span>, 312, 125299. <span class="text-emerald-600 dark:text-emerald-400">SCI, IF=6.14</span>
+          </p>
+        </div>
+        <div class="paper-item p-3.5 rounded-xl bg-white/40 dark:bg-white/[0.02] border border-gray-100/80 dark:border-gray-800/30">
+          <p class="text-xs text-gray-400 dark:text-gray-500 font-semibold">[6] 2021 · 第二作者</p>
+          <p class="mt-1 text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
+            Huanan Yu, <span class="font-medium">Changyun Shi</span>, Guoping Qian, Xiangbing Gong. Experimental study on thermophysical properties of HMA during compaction. <span class="italic">International Journal of Pavement Engineering</span>, 22(8). <span class="text-emerald-600 dark:text-emerald-400">SCI, IF=2.3</span>
+          </p>
+        </div>
+        <div class="paper-item p-3.5 rounded-xl bg-white/40 dark:bg-white/[0.02] border border-gray-100/80 dark:border-gray-800/30">
+          <p class="text-xs text-gray-400 dark:text-gray-500 font-semibold">[8] 2021 · EI · 中文卓越期刊</p>
+          <p class="mt-1 text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
+            徐鹏, 祝轩, 姚丁, <span class="font-medium">史长云</span>, 钱国平, 于华南. 沥青路面养护智能检测与决策综述[J]. <span class="italic">中南大学学报(自然科学版)</span>, 52(07): 2099-2117.
+          </p>
+        </div>
+        <div class="paper-item p-3.5 rounded-xl bg-white/40 dark:bg-white/[0.02] border border-gray-100/80 dark:border-gray-800/30">
+          <p class="text-xs text-gray-400 dark:text-gray-500 font-semibold">[9] 2023 · EI · 中文卓越期刊</p>
+          <p class="mt-1 text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
+            于华南, 姚丁, 钱国平, 祝轩, <span class="font-medium">史长云</span>, 张超, 李平. 基于细观结构特征的沥青混合料性能数字孪生模型研究综述[J]. <span class="italic">中国公路学报</span>, 36(03): 20-44.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <hr class="my-7 border-gray-200/70 dark:border-gray-800/70 animate-fade-in delay-5" />
+
+    <!-- ========== Projects ========== -->
+    <section class="animate-fade-in delay-5">
+      <h2 class="text-sm font-semibold uppercase tracking-widest text-gray-400 dark:text-gray-500 mb-4">
+        🏗️ 主持科研项目
+      </h2>
+      <div class="space-y-2.5">
+        <div class="flex items-start gap-3 p-3.5 rounded-xl bg-white/40 dark:bg-white/[0.02] border border-gray-100/80 dark:border-gray-800/30">
+          <span class="mt-0.5 w-1.5 h-1.5 rounded-full bg-indigo-500 shrink-0"></span>
+          <div>
+            <p class="text-sm font-medium text-gray-800 dark:text-gray-200">国家自然科学基金 · 青年科学基金项目</p>
+            <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">水-热-力耦合作用下多孔沥青混合料损伤级联效应及逆向优化方法（52508501）</p>
+            <p class="text-xs text-indigo-400 dark:text-indigo-500 mt-0.5">2026-01 至 2028-12</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3 p-3.5 rounded-xl bg-white/40 dark:bg-white/[0.02] border border-gray-100/80 dark:border-gray-800/30">
+          <span class="mt-0.5 w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span>
+          <div>
+            <p class="text-sm font-medium text-gray-800 dark:text-gray-200">湖南省自然科学基金 · 青年科学基金项目</p>
+            <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">沥青混合料压实过程颗粒离析机制及服役性能调控研究（2025JJ60343）</p>
+            <p class="text-xs text-indigo-400 dark:text-indigo-500 mt-0.5">2025-01 至 2027-12</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3 p-3.5 rounded-xl bg-white/40 dark:bg-white/[0.02] border border-gray-100/80 dark:border-gray-800/30">
+          <span class="mt-0.5 w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0"></span>
+          <div>
+            <p class="text-sm font-medium text-gray-800 dark:text-gray-200">湖南省教育厅 · 优秀青年项目</p>
+            <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">再生沥青混合料新旧集料协同效应及服役性能优化方法（24B0419）</p>
+            <p class="text-xs text-indigo-400 dark:text-indigo-500 mt-0.5">2025-01 至 2027-12</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3 p-3.5 rounded-xl bg-white/40 dark:bg-white/[0.02] border border-gray-100/80 dark:border-gray-800/30">
+          <span class="mt-0.5 w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0"></span>
+          <div>
+            <p class="text-sm font-medium text-gray-800 dark:text-gray-200">湖南省研究生科研创新（重点）项目</p>
+            <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">基于骨架结构特征的沥青混合料强度机制研究（CX20220851）</p>
+            <p class="text-xs text-indigo-400 dark:text-indigo-500 mt-0.5">2022-09 至 2024-04</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="my-7 border-gray-200/70 dark:border-gray-800/70 animate-fade-in delay-6" />
+
+    <!-- ========== Honors & Awards ========== -->
+    <section class="animate-fade-in delay-6">
+      <h2 class="text-sm font-semibold uppercase tracking-widest text-gray-400 dark:text-gray-500 mb-4">
+        🏆 获奖与荣誉
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <div class="flex items-center gap-2.5 p-3 rounded-xl bg-white/40 dark:bg-white/[0.02] border border-gray-100/80 dark:border-gray-800/30">
+          <span class="text-lg">🏆</span>
+          <div>
+            <p class="text-sm font-medium text-gray-800 dark:text-gray-200">中国公路学会科技进步特等奖</p>
+            <p class="text-xs text-gray-400">主要完成人</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2.5 p-3 rounded-xl bg-white/40 dark:bg-white/[0.02] border border-gray-100/80 dark:border-gray-800/30">
+          <span class="text-lg">🏆</span>
+          <div>
+            <p class="text-sm font-medium text-gray-800 dark:text-gray-200">湖南省测绘地理信息教学成果二等奖</p>
+            <p class="text-xs text-gray-400">主要完成人</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2.5 p-3 rounded-xl bg-white/40 dark:bg-white/[0.02] border border-gray-100/80 dark:border-gray-800/30">
+          <span class="text-lg">🥇</span>
+          <div>
+            <p class="text-sm font-medium text-gray-800 dark:text-gray-200">全国大学生交通运输科技大赛</p>
+            <p class="text-xs text-gray-400">全国一等奖 · 2023 · 项目负责人</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2.5 p-3 rounded-xl bg-white/40 dark:bg-white/[0.02] border border-gray-100/80 dark:border-gray-800/30">
+          <span class="text-lg">🥉</span>
+          <div>
+            <p class="text-sm font-medium text-gray-800 dark:text-gray-200">中国国际"互联网+"创新创业大赛</p>
+            <p class="text-xs text-gray-400">国赛铜奖 · 2023 · 第二完成人</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2.5 p-3 rounded-xl bg-white/40 dark:bg-white/[0.02] border border-gray-100/80 dark:border-gray-800/30">
+          <span class="text-lg">🏅</span>
+          <div>
+            <p class="text-sm font-medium text-gray-800 dark:text-gray-200">湖南省"互联网+"大赛（产业赛道）</p>
+            <p class="text-xs text-gray-400">省赛一等奖 · 2023 · 第二完成人</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2.5 p-3 rounded-xl bg-white/40 dark:bg-white/[0.02] border border-gray-100/80 dark:border-gray-800/30">
+          <span class="text-lg">🏅</span>
+          <div>
+            <p class="text-sm font-medium text-gray-800 dark:text-gray-200">湖南省"互联网+"大赛（高校主赛道）</p>
+            <p class="text-xs text-gray-400">省赛二等奖 · 2023 · 项目负责人</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2.5 p-3 rounded-xl bg-white/40 dark:bg-white/[0.02] border border-gray-100/80 dark:border-gray-800/30">
+          <span class="text-lg">📜</span>
+          <div>
+            <p class="text-sm font-medium text-gray-800 dark:text-gray-200">湖南省优秀硕士学位论文</p>
+            <p class="text-xs text-gray-400">2023</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2.5 p-3 rounded-xl bg-white/40 dark:bg-white/[0.02] border border-gray-100/80 dark:border-gray-800/30">
+          <span class="text-lg">🎓</span>
+          <div>
+            <p class="text-sm font-medium text-gray-800 dark:text-gray-200">湖南省优秀毕业生</p>
+            <p class="text-xs text-gray-400">湖南省创新创业优秀毕业生 · 2024</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2.5 p-3 rounded-xl bg-white/40 dark:bg-white/[0.02] border border-gray-100/80 dark:border-gray-800/30">
+          <span class="text-lg">🌍</span>
+          <div>
+            <p class="text-sm font-medium text-gray-800 dark:text-gray-200">TIM2021 国际会议</p>
+            <p class="text-xs text-gray-400">BEST POSTER AWARD · 2021</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2.5 p-3 rounded-xl bg-white/40 dark:bg-white/[0.02] border border-gray-100/80 dark:border-gray-800/30">
+          <span class="text-lg">🎤</span>
+          <div>
+            <p class="text-sm font-medium text-gray-800 dark:text-gray-200">世界交通运输大会 (WTC2023)</p>
+            <p class="text-xs text-gray-400">2 场汇报 · 墙报论坛主持人</p>
+          </div>
+        </div>
+      </div>
+      <div class="mt-3 p-3 rounded-xl bg-gradient-to-r from-amber-50/80 to-orange-50/80 dark:from-amber-900/10 dark:to-orange-900/10 border border-amber-200/40 dark:border-amber-700/30 text-center">
+        <p class="text-xs text-amber-700 dark:text-amber-400 font-medium">
+          另获湖南省研究生创新论坛优秀论文二等奖等多项奖项
+        </p>
+      </div>
+    </section>
+
+    <hr class="my-7 border-gray-200/70 dark:border-gray-800/70 animate-fade-in delay-7" />
+
+    <!-- ========== Contact & Social ========== -->
+    <section class="animate-fade-in delay-7">
+      <h2 class="text-sm font-semibold uppercase tracking-widest text-gray-400 dark:text-gray-500 mb-4">
+        📬 联系方式
+      </h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <!-- Email -->
+        <a href="mailto:changyunshiusc@163.com"
+           class="contact-card flex items-center gap-3.5 p-4 rounded-2xl bg-white/60 dark:bg-white/[0.04]
+                  border border-gray-200/60 dark:border-gray-800/40
+                  hover:border-indigo-300 dark:hover:border-indigo-700
+                  hover:shadow-md hover:shadow-indigo-500/5">
+          <div class="w-10 h-10 rounded-xl bg-indigo-100 dark:bg-indigo-900/40 flex items-center justify-center
+                      group-hover:scale-110 transition-transform duration-250">
+            <svg class="w-5 h-5 text-indigo-600 dark:text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <div>
+            <p class="text-xs text-gray-400 dark:text-gray-500">邮箱</p>
+            <p class="text-sm font-medium text-gray-700 dark:text-gray-200 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+              changyunshiusc@163.com
+            </p>
+          </div>
+        </a>
+
+        <!-- Phone -->
+        <a href="tel:15377346171"
+           class="contact-card flex items-center gap-3.5 p-4 rounded-2xl bg-white/60 dark:bg-white/[0.04]
+                  border border-gray-200/60 dark:border-gray-800/40
+                  hover:border-emerald-300 dark:hover:border-emerald-700
+                  hover:shadow-md hover:shadow-emerald-500/5">
+          <div class="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 flex items-center justify-center">
+            <svg class="w-5 h-5 text-emerald-600 dark:text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+            </svg>
+          </div>
+          <div>
+            <p class="text-xs text-gray-400 dark:text-gray-500">手机</p>
+            <p class="text-sm font-medium text-gray-700 dark:text-gray-200">153 7734 6171</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <hr class="my-7 border-gray-200/70 dark:border-gray-800/70 animate-fade-in delay-8" />
+
+    <!-- ========== Location & Status ========== -->
+    <section class="animate-fade-in delay-8">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-4
+                  rounded-2xl bg-white/50 dark:bg-white/[0.02]
+                  border border-gray-200/60 dark:border-gray-800/40">
+        <!-- Location -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-rose-100 dark:bg-rose-900/40 flex items-center justify-center">
+            <svg class="w-5 h-5 text-rose-500 dark:text-rose-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </div>
+          <div>
+            <p class="text-xs text-gray-400 dark:text-gray-500">所在地</p>
+            <p class="text-sm font-semibold text-gray-800 dark:text-gray-200">
+              湖南 · 衡阳
+            </p>
+          </div>
+        </div>
+
+        <!-- Status + affiliation -->
+        <div class="flex items-center gap-4">
+          <div class="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-indigo-50/60 dark:bg-indigo-900/20">
+            <svg class="w-4 h-4 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
+            </svg>
+            <span class="text-xs font-medium text-indigo-600 dark:text-indigo-400">南华大学</span>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <span class="status-dot relative inline-flex w-3 h-3 rounded-full bg-green-500"></span>
+            <div>
+              <p class="text-xs text-gray-400 dark:text-gray-500">当前状态</p>
+              <p class="text-sm font-semibold text-green-600 dark:text-green-400">
+                研究合作 · 欢迎联系
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="mt-8 text-center animate-fade-in delay-8">
+      <p class="text-xs text-gray-400 dark:text-gray-600">
+        &copy; 2026 史长云 &mdash; 南华大学 · 智慧交通系
+      </p>
+    </footer>
+  </main>
+
+  <!-- ===== Scripts ===== -->
+  <script>
+    (function () {
+      // ---- Dark mode ----
+      const html = document.documentElement;
+      const btn  = document.getElementById('theme-toggle');
+      const sun  = document.getElementById('icon-sun');
+      const moon = document.getElementById('icon-moon');
+
+      const stored = localStorage.getItem('theme');
+      if (stored === 'dark' || (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        html.classList.add('dark');
+      } else {
+        html.classList.remove('dark');
+      }
+
+      btn.addEventListener('click', function () {
+        [sun, moon].forEach(el => el.classList.add('theme-icon-enter'));
+        setTimeout(() => {
+          html.classList.toggle('dark');
+          const isDark = html.classList.contains('dark');
+          localStorage.setItem('theme', isDark ? 'dark' : 'light');
+          sun.classList.toggle('hidden', !isDark);
+          moon.classList.toggle('hidden', isDark);
+          [sun, moon].forEach(el => el.classList.remove('theme-icon-enter'));
+        }, 120);
+      });
+
+      const isDark = html.classList.contains('dark');
+      sun.classList.toggle('hidden', !isDark);
+      moon.classList.toggle('hidden', isDark);
+
+      // ---- Toggle extra papers ----
+      const toggleBtn = document.getElementById('toggle-papers');
+      const morePapers = document.getElementById('more-papers');
+      if (toggleBtn && morePapers) {
+        toggleBtn.addEventListener('click', function () {
+          const expanded = morePapers.classList.toggle('hidden');
+          toggleBtn.textContent = expanded ? '+ 展开更多论文与 EI 论文' : '− 收起';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
